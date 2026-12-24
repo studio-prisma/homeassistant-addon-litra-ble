@@ -70,6 +70,7 @@ def _supervisor_mqtt() -> dict | None:
         SUPERVISOR_MQTT_URL, headers={"Authorization": f"Bearer {token}"}
     )
     try:
+        # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected -- fixed Supervisor URL
         with urllib.request.urlopen(req, timeout=10) as resp:
             payload = json.loads(resp.read().decode())
     except Exception as e:  # broker may simply not be configured yet
