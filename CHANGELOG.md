@@ -11,6 +11,9 @@ original project, [Alevale/litra-ble-mqtt](https://github.com/Alevale/litra-ble-
 
 - CI: all GitHub actions pinned to commit SHAs instead of tags; actionlint runs from the shared
   action in `github-config-security-workflow` with checksum check (security workflow v1.2.1).
+- Dependabot also watches the Python dependencies in `pyproject.toml`.
+- Two Semgrep false positives are marked in place (fixed Supervisor URL, add-on runs as root by
+  design).
 
 ## [0.5.0] - 2026-11-24
 

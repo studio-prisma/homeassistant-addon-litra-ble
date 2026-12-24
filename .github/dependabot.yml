@@ -13,3 +13,16 @@ updates:
     labels:
       - "dependencies"
       - "ci"
+
+  - package-ecosystem: "pip"
+    # Propose new versions only after 14 days (supply chain);
+    # security updates are not delayed.
+    cooldown:
+      default-days: 14
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"

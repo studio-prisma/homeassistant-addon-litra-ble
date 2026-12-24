@@ -15,4 +15,5 @@ ENV PYTHONPATH=/app
 COPY run.sh /
 RUN chmod a+x /run.sh
 
+# nosemgrep: dockerfile.security.missing-user.missing-user -- Home Assistant add-on: runs as root inside the container, access is limited by config.yaml (host_dbus, four hidraw devices)
 CMD [ "/run.sh" ]
