@@ -34,6 +34,7 @@ jobs:
         with:
           ref: ${{ steps.tag.outputs.name }}
           fetch-depth: 0
+          persist-credentials: false
 
       # The add-on manifest is the version Home Assistant shows and builds. The
       # Python package and both changelogs have to agree with it, or the release
