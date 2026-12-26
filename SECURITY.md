@@ -6,7 +6,7 @@ Only the latest minor release receives security fixes.
 
 | Version | Supported |
 |---|---|
-| `0.5.x` | yes |
+| `0.6.x` | yes |
 | everything older | no |
 
 ## Reporting a Vulnerability

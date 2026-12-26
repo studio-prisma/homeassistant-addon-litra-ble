@@ -7,6 +7,8 @@ original project, [Alevale/litra-ble-mqtt](https://github.com/Alevale/litra-ble-
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-26
+
 ### Security
 
 - `scripts/install.sh` no longer falls back to root for the service. It takes the account from
@@ -97,7 +99,8 @@ First release of the studio-prisma fork, based on 0.3.2.
 - A plain Beam over Bluetooth was either not found at all or driven with the
   Beam LX feature index, so commands had no effect.
 
-[Unreleased]: https://github.com/studio-prisma/homeassistant-addon-litra-ble/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/studio-prisma/homeassistant-addon-litra-ble/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/studio-prisma/homeassistant-addon-litra-ble/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/studio-prisma/homeassistant-addon-litra-ble/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/studio-prisma/homeassistant-addon-litra-ble/releases/tag/v0.4.2
 [0.4.1]: https://github.com/studio-prisma/homeassistant-addon-litra-ble/commit/447028a

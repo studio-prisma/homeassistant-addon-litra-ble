@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+- Security: the base images are pinned by digest, so a rebuild always uses the
+  same, reviewed image. The images themselves are unchanged.
+- `build.yaml` is gone; the Supervisor has deprecated it.
+- Nothing to do for the add-on: options and pairing stay as they are. Changes
+  to the standalone systemd install are in the repository's `CHANGELOG.md`.
+
 ## 0.5.0
 
 - Security: only lights listed in `lights` are paired and trusted. Before, the
