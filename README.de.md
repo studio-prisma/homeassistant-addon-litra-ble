@@ -53,7 +53,7 @@ Details: [`litra_ble_bridge/DOCS.md`](litra_ble_bridge/DOCS.md).
 
 ## Eigenständige Bridge und Kommandozeile
 
-Die Bridge läuft auch außerhalb von Home Assistant (systemd auf jedem Linux-Rechner mit Bluetooth), und es gibt das Kommandozeilen-Werkzeug `litra`. Beides ist unverändert aus dem Original-Projekt, siehe dessen [README](https://github.com/Alevale/litra-ble-mqtt#standalone-setup-systemd) und [`docs/MQTT.md`](docs/MQTT.md). Aus diesem Repository: `python3 litra.py <befehl>` oder `pip install .`.
+Die Bridge läuft auch außerhalb von Home Assistant (systemd auf jedem Linux-Rechner mit Bluetooth), und es gibt das Kommandozeilen-Werkzeug `litra`. Siehe die [README](https://github.com/Alevale/litra-ble-mqtt#standalone-setup-systemd) des Original-Projekts und [`docs/MQTT.md`](docs/MQTT.md). Ein Unterschied: `sudo ./scripts/install.sh` richtet den Dienst nie als root ein. Er läuft unter dem Konto, von dem aus du `sudo` aufrufst; in einer Root-Shell `LITRA_RUN_USER=<user>` setzen. Aus diesem Repository: `python3 litra.py <befehl>` oder `pip install .`.
 
 ## Danksagung
 

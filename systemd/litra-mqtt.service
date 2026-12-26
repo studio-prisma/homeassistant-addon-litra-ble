@@ -1,9 +1,12 @@
 # Litra Beam LX -> Home Assistant MQTT bridge.
 #
-# This is a reference unit. `scripts/install.sh` generates a copy with the
-# correct paths and user filled in and installs it to /etc/systemd/system/.
-# If installing by hand, edit User=, the venv path in ExecStart, and make sure
-# /etc/litra-mqtt.env exists (see litra-mqtt.env.example).
+# Template: `scripts/install.sh` fills in the @...@ placeholders and installs the
+# result to /etc/systemd/system/. If installing by hand, replace them yourself:
+#   @USER@    the account the bridge runs as (not root)
+#   @VENV@    absolute path of the Python venv, not below /tmp
+#   @GROUPS@  plugdev (hidraw, see udev/99-litra-ble.rules), plus bluetooth if
+#             that group exists (BlueZ over D-Bus on some distributions)
+# and make sure /etc/litra-mqtt.env exists (see litra-mqtt.env.example).
 
 [Unit]
 Description=Litra Beam LX -> Home Assistant MQTT bridge
@@ -12,16 +15,25 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=alex
+User=@USER@
+SupplementaryGroups=@GROUPS@
 EnvironmentFile=/etc/litra-mqtt.env
-ExecStart=/home/alex/projects/ha-logitech-litra-beam-xl/.venv/bin/python -m litra_ble.bridge
+ExecStart=@VENV@/bin/python -m litra_ble.bridge
 Restart=on-failure
 RestartSec=5
-# Hardening (the bridge only needs the hidraw node and a network socket).
+# Hardening. The bridge needs the hidraw node, the D-Bus socket and the network;
+# all three stay reachable. The venv usually lives in a home directory, so /home
+# is read-only, not hidden.
+# Do not add PrivateDevices= (hides /dev/hidraw*) or DeviceAllow=char-hidraw (has
+# no effect if the hidraw driver loads only after the service has started).
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=read-only
 PrivateTmp=true
+# The one writable place: bluetoothctl keeps its history file in there.
+CacheDirectory=litra-mqtt
+CacheDirectoryMode=0700
+Environment=XDG_CACHE_HOME=/var/cache/litra-mqtt
 
 [Install]
 WantedBy=multi-user.target

@@ -7,8 +7,20 @@ original project, [Alevale/litra-ble-mqtt](https://github.com/Alevale/litra-ble-
 
 ## [Unreleased]
 
+### Security
+
+- `scripts/install.sh` no longer falls back to root for the service. It takes the account from
+  `sudo` or `LITRA_RUN_USER` and stops if there is none or if it is root.
+- The installed systemd unit is hardened with `ProtectSystem=strict`, `ProtectHome=read-only` and
+  `PrivateTmp`. Before, only the reference unit in `systemd/` had these; the installer now fills in
+  that file instead of writing its own copy. The service gets the `plugdev` group (created if
+  missing) and, where it exists, `bluetooth`, so the light and BlueZ stay reachable without root.
+
 ### Changed
 
+- Upgrade note for the systemd install: if the service ran as root, delete `.venv` in the repository
+  once and run `sudo ./scripts/install.sh` from a normal account. A repository below `/tmp` or
+  `/var/tmp` has to be moved first, the service can no longer see those directories.
 - CI: all GitHub actions pinned to commit SHAs instead of tags; actionlint runs from the shared
   action in `github-config-security-workflow` with checksum check (security workflow v1.2.1).
 - Dependabot also watches the Python dependencies in `pyproject.toml`.
