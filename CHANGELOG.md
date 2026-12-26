@@ -15,6 +15,10 @@ original project, [Alevale/litra-ble-mqtt](https://github.com/Alevale/litra-ble-
   `PrivateTmp`. Before, only the reference unit in `systemd/` had these; the installer now fills in
   that file instead of writing its own copy. The service gets the `plugdev` group (created if
   missing) and, where it exists, `bluetooth`, so the light and BlueZ stay reachable without root.
+- The add-on's base images are pinned by digest for all three architectures. They moved from
+  `build.yaml`, which the Supervisor has deprecated and which does not accept a digest, into the
+  `Dockerfile`. The images themselves are unchanged. Dependabot watches them, and the weekly CI run
+  fails when a tag has moved on and warns when a pinned image is older than 180 days.
 
 ### Changed
 

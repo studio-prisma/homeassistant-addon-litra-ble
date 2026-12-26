@@ -32,7 +32,7 @@ jobs:
           python-version: ${{ matrix.python }}
 
       - name: Compile
-        run: python -m compileall -q litra_ble_bridge/litra_ble litra.py tests
+        run: python -m compileall -q litra_ble_bridge/litra_ble litra.py scripts tests
 
       - name: Shell scripts
         run: shellcheck --severity=error scripts/install.sh tests/run-all.sh
@@ -42,7 +42,7 @@ jobs:
           pip install pyyaml
           python - <<'PY'
           import yaml
-          for path in ("litra_ble_bridge/config.yaml", "litra_ble_bridge/build.yaml", "repository.yaml"):
+          for path in ("litra_ble_bridge/config.yaml", "repository.yaml"):
               with open(path, encoding="utf-8") as f:
                   yaml.safe_load(f)
           PY
@@ -65,6 +65,12 @@ jobs:
         run: |
           pip install pyyaml
           bash tests/run-all.sh
+
+      # Weekly and manual runs only: a new upstream image must not turn an
+      # unrelated pull request red.
+      - name: Base images still current
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        run: python scripts/check_base_images.py
 
   actionlint:
     name: Workflow lint

@@ -26,3 +26,30 @@ updates:
       prefix: "chore(deps)"
     labels:
       - "dependencies"
+
+  # Base images of the add-on (one per architecture, pinned by digest).
+  - package-ecosystem: "docker"
+    # Propose new versions only after 14 days (supply chain);
+    # security updates are not delayed.
+    cooldown:
+      default-days: 14
+    directory: "/litra_ble_bridge"
+    schedule:
+      interval: "weekly"
+    groups:
+      base-images:
+        patterns:
+          - "*"
+    ignore:
+      # Digests only. A newer Python or Alpine is a manual change: the newest
+      # tag differs per architecture (armv7 is no longer built), and Dependabot
+      # never proposes another Alpine release. The weekly run of
+      # scripts/check_base_images.py warns when the pinned images get old.
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"

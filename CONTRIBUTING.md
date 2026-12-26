@@ -35,7 +35,8 @@ Unit tests cannot cover Bluetooth or a real light. A change to the HID protocol 
 
 - Match the surrounding style.
 - No new runtime dependency without a reason in the PR description. The image installs exactly one, pinned.
-- Nothing is fetched at image build time except that pinned dependency.
+- Nothing is fetched at image build time except the base image, the Alpine `bluez` package and that pinned dependency.
+- Base images are pinned by digest in the `Dockerfile`, one stage per architecture, all on the same tag. To move to another Python or Alpine release, change all of them together, take the digests from the registry (`docker buildx imagetools inspect <image>:<tag>`), and test pairing with a real light: the BlueZ version changes with Alpine. Do not add a `build.yaml`.
 - Comments explain *why*, not *what*.
 - No real Bluetooth addresses, hostnames or IPs in code, tests or docs. Use `AA:BB:CC:DD:EE:FF`, `example.com`, `192.0.2.0/24`.
 
