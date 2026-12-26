@@ -103,6 +103,25 @@ class AddonOptionsTest(unittest.TestCase):
         self.assertEqual([l.address for l in cfg.lights], [CONFIGURED])
 
 
+class StandaloneEnvTest(unittest.TestCase):
+    """LI-3 for the systemd path: LITRA_* addresses are validated on load too."""
+
+    def load(self, **env):
+        from litra_ble import config
+        with mock.patch.dict(os.environ, env, clear=True):
+            return config._from_env()
+
+    def test_invalid_addresses_are_rejected(self):
+        for env in ({"LITRA_LIGHT_ADDRESS": "AA:BB:CC:DD:EE:01\nremove all"},
+                    {"LITRA_LIGHTS": '[{"address": "not-a-mac"}]'}):
+            with self.assertLogs("litra-mqtt.config", level="ERROR"):
+                self.assertEqual(self.load(**env).lights, [], env)
+
+    def test_valid_address_is_kept(self):
+        cfg = self.load(LITRA_LIGHTS='[{"address": "%s"}]' % CONFIGURED)
+        self.assertEqual([l.address for l in cfg.lights], [CONFIGURED])
+
+
 class ModelFromNameTest(unittest.TestCase):
     def test_known_models(self):
         self.assertEqual(device._model_from_name("Litra Beam LX"), "beam_lx")
