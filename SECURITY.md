@@ -36,7 +36,7 @@ Knowing the surface helps decide whether something is a finding:
 - MQTT payloads that crash the bridge or make it write HID reports other than the documented power, brightness, temperature and colour commands
 - pairing or trusting a device whose address is not listed in `lights` while `pair_discovered` is off
 - with `pair_discovered` on: pairing a device whose advertised name does not start with `Litra`, or one that announces itself as a keyboard or mouse
-- the image build fetching code that is not in this repository, other than the pinned `paho-mqtt`
+- the image build fetching code that is not in this repository, other than the digest-pinned base image, the Alpine `bluez` package and the pinned `paho-mqtt`
 - MQTT credentials leaking into logs
 
 ## Out of Scope
