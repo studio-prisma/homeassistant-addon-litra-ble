@@ -53,7 +53,7 @@ Details: [`litra_ble_bridge/DOCS.md`](litra_ble_bridge/DOCS.md).
 
 ## Standalone bridge and CLI
 
-The bridge also runs outside Home Assistant (systemd on any Linux box with Bluetooth), and there is a `litra` command-line tool. Both are unchanged from the original project; see its [README](https://github.com/Alevale/litra-ble-mqtt#standalone-setup-systemd) and [`docs/MQTT.md`](docs/MQTT.md). From this repository, use `python3 litra.py <command>` or `pip install .`.
+The bridge also runs outside Home Assistant (systemd on any Linux box with Bluetooth), and there is a `litra` command-line tool. See the original project's [README](https://github.com/Alevale/litra-ble-mqtt#standalone-setup-systemd) and [`docs/MQTT.md`](docs/MQTT.md). One difference: `sudo ./scripts/install.sh` never sets the service up as root. It uses the account you call `sudo` from; in a root shell, set `LITRA_RUN_USER=<user>`. From this repository, use `python3 litra.py <command>` or `pip install .`.
 
 ## Credits
 
